@@ -1,0 +1,44 @@
+[
+ [
+  "M1",
+  "Mở bản mới với dữ liệu của bản cũ: không lỗi JavaScript",
+  "PASS",
+  "[]"
+ ],
+ [
+  "M2b",
+  "Doanh thu hôm nay từ hóa đơn cũ hiển thị đúng",
+  "PASS",
+  "('29.000 đ', 29000)"
+ ],
+ [
+  "M3",
+  "Giỏ món chưa thanh toán của bàn cũ còn nguyên",
+  "PASS",
+  "{'2': 1}"
+ ],
+ [
+  "M4",
+  "Dữ liệu mới được bổ sung (định mức, paidTables, stockLog) mà không mất thực đơn/kho cũ",
+  "PASS",
+  "{'inventory': 4, 'menu': 8, 'recipes': 8}"
+ ],
+ [
+  "M5",
+  "Đặt bàn của bản cũ còn trong danh sách nhân viên",
+  "PASS",
+  ""
+ ],
+ [
+  "M6",
+  "Tiếp tục thanh toán + trả bàn bình thường trên dữ liệu cũ",
+  "PASS",
+  "['2']"
+ ],
+ [
+  "M7",
+  "Trả bàn xong, không còn lỗi",
+  "PASS",
+  "[]"
+ ]
+]

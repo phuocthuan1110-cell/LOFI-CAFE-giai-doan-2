@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "name": "Espresso Phin Đậm Đà",
+    "category": "caphe-truyenthong",
+    "categoryName": "Cà phê truyền thống",
+    "price": 29000,
+    "rating": 4.8,
+    "desc": "Cà phê pha phin chuẩn gu Việt, hậu vị đắng ngọt.",
+    "img": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=600&auto=format&fit=crop"
+  },
+  {
+    "id": 2,
+    "name": "Bạc Xỉu Sài Gòn",
+    "category": "caphe-truyenthong",
+    "categoryName": "Cà phê truyền thống",
+    "price": 35000,
+    "rating": 4.8,
+    "desc": "Sữa đặc béo ngậy hòa cùng cà phê nồng nàn.",
+    "img": "https://images.unsplash.com/photo-1572442388796-11668a67e53d?q=80&w=600&auto=format&fit=crop"
+  },
+  {
+    "id": 3,
+    "name": "Caramel Macchiato",
+    "category": "caphe-may",
+    "categoryName": "Cà phê pha máy",
+    "price": 49000,
+    "rating": 4.8,
+    "desc": "Espresso, sữa tươi nóng và xốt caramel thơm ngọt.",
+    "img": "https://images.unsplash.com/photo-1485808191679-5f86510681a2?q=80&w=600&auto=format&fit=crop"
+  },
+  {
+    "id": 4,
+    "name": "Trà Đào Cam Sả Mật Ong",
+    "category": "tra-macchiato",
+    "categoryName": "Trà & Macchiato",
+    "price": 42000,
+    "rating": 4.8,
+    "desc": "Thanh mát với sả tươi, cam vàng và đào giòn.",
+    "img": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?q=80&w=600&auto=format&fit=crop"
+  },
+  {
+    "id": 5,
+    "name": "Cà Phê Muối",
+    "category": "caphe-truyenthong",
+    "categoryName": "Cà phê truyền thống",
+    "price": 39000,
+    "rating": 4.8,
+    "desc": "Cà phê sữa phủ kem muối mặn béo.",
+    "img": "https://images.unsplash.com/photo-1572442388796-11668a67e53d?q=80&w=600&auto=format&fit=crop"
+  },
+  {
+    "id": 6,
+    "name": "Cold Brew Cam Vàng",
+    "category": "caphe-may",
+    "categoryName": "Cà phê pha máy",
+    "price": 45000,
+    "rating": 4.8,
+    "desc": "Cà phê ủ lạnh 18 giờ, thêm lát cam tươi.",
+    "img": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=600&auto=format&fit=crop"
+  },
+  {
+    "id": 7,
+    "name": "Trà Vải Hoa Hồng",
+    "category": "tra-macchiato",
+    "categoryName": "Trà & Macchiato",
+    "price": 42000,
+    "rating": 4.8,
+    "desc": "Trà thơm hương hoa hồng cùng vải ngọt.",
+    "img": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?q=80&w=600&auto=format&fit=crop"
+  },
+  {
+    "id": 8,
+    "name": "Bánh Tiramisu",
+    "category": "banh",
+    "categoryName": "Bánh ngọt",
+    "price": 45000,
+    "rating": 4.8,
+    "desc": "Bánh tiramisu mềm mịn, vị cacao nhẹ.",
+    "img": "https://images.unsplash.com/photo-1485808191679-5f86510681a2?q=80&w=600&auto=format&fit=crop"
+  }
+]

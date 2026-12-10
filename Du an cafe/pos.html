@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOFI CAFÉ · POS</title>
+  <meta http-equiv="refresh" content="0; url=nhanvien.html">
+  <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#171411;color:#eee3d2;font:16px Arial,sans-serif}main{text-align:center;padding:28px}a{color:#e5c99b}</style>
+</head>
+<body>
+  <main>
+    <h1>LOFI CAFÉ · POS</h1>
+    <p>Đang chuyển đến hệ thống POS và quản lý nhân viên...</p>
+    <p><a href="nhanvien.html">Mở POS</a></p>
+  </main>
+  <script src="js/data-service.js"></script>
+  <script>
+    if (LofiData.getSession().role !== 'staff') {
+      location.replace('index.html?staff=required');
+    } else {
+      location.replace('nhanvien.html');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOFI CAFÉ · Slow down, sip coffee</title>
+<meta name="description" content="LOFI CAFÉ - một góc nhỏ bình yên để thưởng thức cà phê.">
+<style>
+:root{--cream:#f3e8d5;--muted:#c9bba5;--dark:#171612;--panel:#211f1a;--gold:#d5b78d;--line:#ffffff24}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--dark);color:var(--cream);font-family:Georgia,'Times New Roman',serif}button,input{font:inherit}button{cursor:pointer}
+header{position:absolute;z-index:5;top:0;left:0;width:100%;padding:24px 6%;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#100e0bc9,transparent)}
+.brand{font-size:27px;letter-spacing:2px;text-decoration:none;color:var(--cream);font-weight:bold}.brand span{color:var(--gold)}nav{display:flex;align-items:center;gap:28px}nav a,nav button{color:var(--cream);text-decoration:none;font:14px Arial,sans-serif;letter-spacing:1px;background:none;border:0;padding:8px 0}nav a:hover,nav button:hover{color:var(--gold)}
+.hero{min-height:720px;height:94vh;max-height:900px;display:flex;align-items:center;padding:120px 8% 70px;position:relative;background:linear-gradient(90deg,rgba(15,13,10,.78),rgba(15,13,10,.25)),linear-gradient(0deg,rgba(15,13,10,.35),transparent 50%),url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?q=85&w=2200&auto=format&fit=crop') center/cover}
+.hero-copy{max-width:650px}.eyebrow{font:12px Arial,sans-serif;letter-spacing:6px;color:var(--gold)}h1{font-size:clamp(48px,7vw,86px);line-height:1.03;margin:22px 0;color:#fff4e4;font-weight:normal}.hero p{font:17px/1.8 Arial,sans-serif;color:#eee0ca;max-width:500px}.primary{border:1px solid var(--gold);background:var(--gold);color:#20180f;padding:14px 24px;border-radius:3px;font:13px Arial,sans-serif;letter-spacing:1px;margin-top:18px}.primary:hover{background:#ead5b5}
+section.content{max-width:1200px;margin:auto;padding:75px 28px}.section-head{text-align:center;margin-bottom:34px}.section-head small{color:var(--gold);letter-spacing:4px;font:11px Arial,sans-serif}.section-head h2{font-size:38px;font-weight:normal;margin:12px 0}.section-head p{color:var(--muted);font:14px Arial,sans-serif}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}.product{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}.product img{width:100%;height:205px;object-fit:cover;display:block}.product-info{padding:17px}.product h3{font-size:19px;font-weight:normal;margin:0 0 8px}.product p{color:var(--muted);font:13px/1.6 Arial,sans-serif;min-height:40px}.price-row{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font:14px Arial,sans-serif}.add{background:#4b3b2b;color:var(--cream);border:0;border-radius:4px;padding:9px 12px}.add:hover{background:#72573c}.about{background:#211e18;text-align:center;padding:55px 20px}.about h2{font-weight:normal;font-size:32px}.about p{color:var(--muted);font:14px/1.8 Arial,sans-serif;max-width:650px;margin:0 auto}
+footer{text-align:center;padding:28px;color:#a99a84;font:12px Arial,sans-serif;border-top:1px solid var(--line)}
+.modal-backdrop{position:fixed;inset:0;background:#000b;z-index:20;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{width:min(440px,100%);background:#211e19;border:1px solid #806b4f;border-radius:12px;padding:28px;box-shadow:0 25px 80px #0009}.modal h2{font-weight:normal;margin:0 0 8px;font-size:29px}.modal .hint{color:var(--muted);font:13px/1.5 Arial,sans-serif;margin:0 0 20px}.tabs{display:flex;gap:8px;margin-bottom:18px}.tabs button{flex:1;padding:10px;border:1px solid var(--line);background:transparent;color:var(--cream);border-radius:5px}.tabs button.active{background:#5b4630;border-color:#8b704d}.field{display:block;margin:12px 0;color:var(--muted);font:12px Arial,sans-serif}.field input{display:block;width:100%;margin-top:7px;padding:12px;background:#15130f;border:1px solid #594a38;border-radius:5px;color:white;outline:none}.field input:focus{border-color:var(--gold)}.modal-actions{display:grid;gap:9px;margin-top:18px}.modal-actions button{width:100%;padding:12px;border-radius:5px;border:1px solid var(--gold);background:var(--gold);color:#21180f}.modal-actions .secondary{background:transparent;color:var(--cream);border-color:var(--line)}.close{float:right;background:none;border:0;color:var(--muted);font-size:23px}.notice{font:12px/1.5 Arial,sans-serif;color:#d8bd93;margin-top:12px;min-height:18px}.account-menu{position:absolute;right:6%;top:78px;z-index:30;background:#211e19;border:1px solid #806b4f;border-radius:7px;padding:8px;display:none;min-width:180px}.account-menu.show{display:block}.account-menu button{display:block;width:100%;text-align:left;padding:10px;background:none;border:0;color:var(--cream);font:13px Arial,sans-serif}.account-menu button:hover{background:#443626}
+@media(max-width:700px){header{padding:18px 5%;align-items:flex-start;gap:12px}.brand{font-size:20px}nav{gap:10px;flex-wrap:wrap;justify-content:flex-end;max-width:62%}nav a,nav button{font-size:11px}.hero{min-height:650px;height:85vh;padding:130px 7% 60px}.hero p{font-size:15px}.section-head h2{font-size:30px}}
+.field{display:block;margin:12px 0;color:#e5c99b}.field input{display:block;width:100%;padding:12px;margin-top:6px;border:1px solid #73563c;border-radius:8px;background:#171411;color:#fff}.table-choice{background:#29231d;border:1px solid #73563c;border-radius:12px;padding:18px;text-align:center;color:#eee3d2;cursor:pointer}.table-choice:disabled{opacity:.45;cursor:not-allowed}.table-choice.selected{outline:2px solid #e5c99b}
+#cartFab{position:fixed;right:18px;bottom:18px;z-index:15;background:var(--gold);color:#20180f;border:0;border-radius:30px;padding:13px 20px;font:bold 14px Arial,sans-serif;box-shadow:0 8px 24px #0008;transition:.2s}#cartFab.pop{transform:scale(1.15)}.modal{max-height:92vh;overflow:auto}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font:14px Arial,sans-serif}.crow button{width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--cream)}.track{margin-top:14px;padding:12px;border:1px dashed #806b4f;border-radius:8px;font:13px/1.7 Arial,sans-serif}.track h4{margin:0 0 6px;color:var(--gold)}.field select{display:block;width:100%;padding:12px;margin-top:6px;border:1px solid #73563c;border-radius:8px;background:#171411;color:#fff}
+#info .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.info-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px;font:14px/1.7 Arial,sans-serif;color:var(--muted)}.info-card b{color:var(--gold);display:block}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:26px 0}.gallery img{width:100%;height:170px;object-fit:cover;border-radius:8px}.filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-bottom:22px}.filters input{padding:10px 14px;border-radius:20px;border:1px solid #594a38;background:#15130f;color:#fff}.chip{padding:8px 14px;border-radius:20px;border:1px solid var(--line);background:none;color:var(--cream);font:13px Arial,sans-serif}.chip.on{background:#5b4630}
+.product .noimg{height:205px;display:grid;place-items:center;background:#2a251e;font-size:54px}.table-choice small{display:block;color:#d9c7a8;font:12px Arial,sans-serif;margin-top:6px}
+</style></head>
+<body>
+<header><a class="brand" href="#home">☕ <span>LOFI</span> CAFÉ</a><nav><a href="#home">TRANG CHỦ</a><a href="#menu">THỰC ĐƠN</a><a href="#about">VỀ CHÚNG TÔI</a><a href="#info">LIÊN HỆ</a><button id="accountBtn" onclick="openAccount()">ĐĂNG NHẬP</button></nav><div class="account-menu" id="accountMenu"><button onclick="showProfile()">Tài khoản của tôi</button><button onclick="logout()">Đăng xuất</button></div></header>
+<main id="home"><section class="hero"><div class="hero-copy"><div class="eyebrow">A LITTLE PLACE TO SLOW DOWN</div><h1>Slow down.<br>Sip coffee.<br>Enjoy life.</h1><p>Một góc nhỏ bình yên giữa lòng thành phố. Ghé LOFI CAFÉ, chọn một ly cà phê yêu thích và để ngày trôi thật chậm.</p><button class="primary" onclick="document.querySelector('#menu').scrollIntoView()">KHÁM PHÁ THỰC ĐƠN　↗</button><button class="primary" onclick="document.getElementById(&quot;booking&quot;).scrollIntoView()">CHỌN BÀN</button></div></section>
+<section class="content" id="menu"><div class="section-head"><small>MADE WITH CARE</small><h2>Thức uống được yêu thích</h2><p>Chọn một món hợp mood hôm nay của bạn.</p></div><div class="filters"><input id="menuSearch" placeholder="🔍 Tìm món..." oninput="renderMenu()"><span id="menuChips"></span></div><div class="products" id="productGrid"><article class="product"><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=600&auto=format&fit=crop" alt="Cà phê"><div class="product-info"><h3>Espresso Phin Đậm Đà</h3><p>Hương vị cà phê truyền thống.</p><div class="price-row">29.000 đ <button class="add" onclick="addGuestCart(1)">+ Thêm</button></div></div></article></div></section>
+
+<section class="content" id="booking">
+ <div class="section-head"><small>YOUR SEAT, YOUR MOMENT</small><h2>Chọn bàn tại LOFI</h2><p>Không cần đăng nhập. Chọn bàn còn trống và để lại thông tin liên hệ.</p></div>
+ <div id="guestTableGrid" class="products" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));"></div>
+ <form id="bookingForm" onsubmit="submitBooking(event)" style="max-width:620px;margin:28px auto;background:#211c17;padding:24px;border-radius:16px;color:#eee3d2">
+  <h3 id="selectedTableLabel">Bạn chưa chọn bàn</h3>
+  <label class="field">Tên của bạn<input id="bookingName" required maxlength="60" placeholder="Nhập tên"></label>
+  <label class="field">Số điện thoại<input id="bookingPhone" required inputmode="tel" pattern="[0-9+() .-]{8,20}" placeholder="Nhập số điện thoại"></label>
+  <label class="field">Ngày<input id="bookingDate" type="date" required oninput="renderGuestTables()" onchange="renderGuestTables()"></label><label class="field">Giờ<input id="bookingTime" type="time" required oninput="renderGuestTables()" onchange="renderGuestTables()"></label>
+  <label class="field">Số người<input id="bookingGuests" type="number" min="1" max="12" value="2" required></label>
+  <label class="field">Ghi chú<input id="bookingNote" maxlength="200" placeholder="Không bắt buộc"></label>
+  <button class="primary" type="submit">XÁC NHẬN ĐẶT BÀN</button><p id="bookingNotice" role="status"></p>
+ </form>
+</section>
+
+<section class="about" id="about"><h2>Find your quiet moment.</h2><p>LOFI CAFÉ là nơi dành cho những cuộc hẹn nhẹ nhàng, những bản nhạc dịu êm và những khoảnh khắc dành riêng cho bạn.</p></section><section class="content" id="info"><div class="section-head"><small>VISIT US</small><h2>Ghé thăm LOFI CAFÉ</h2><p>Thay thông tin mẫu bên dưới bằng thông tin thật của quán.</p></div>
+<div class="info-grid"><div class="info-card"><b>📍 Địa chỉ</b>123 Đường Ví Dụ, Phường A, Quận B<br><a style="color:var(--gold)" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=123+Duong+Vi+Du">Xem bản đồ ↗</a></div><div class="info-card"><b>🕖 Giờ mở cửa</b>Thứ 2 – Thứ 6: 07:00 – 22:00<br>Thứ 7 – CN: 07:30 – 23:00</div><div class="info-card"><b>☎ Liên hệ</b>Hotline: 0900 000 000<br>Email: hello@loficafe.vn<br>Wifi miễn phí · Có chỗ gửi xe</div></div>
+<div class="gallery"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?q=80&w=600&auto=format&fit=crop" alt="Không gian quán" loading="lazy"><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=600&auto=format&fit=crop" alt="Cà phê" loading="lazy"><img src="https://images.unsplash.com/photo-1485808191679-5f86510681a2?q=80&w=600&auto=format&fit=crop" alt="Latte" loading="lazy"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?q=80&w=600&auto=format&fit=crop" alt="Trà trái cây" loading="lazy"></div>
+<div class="info-grid"><div class="info-card">“Không gian yên tĩnh, bạc xỉu rất ngon.”<b>— Minh Anh ★★★★★</b></div><div class="info-card">“Nhân viên thân thiện, đặt bàn tiện lợi.”<b>— Quốc Bảo ★★★★★</b></div><div class="info-card">“Chỗ làm việc lý tưởng cuối tuần.”<b>— Thu Hà ★★★★☆</b></div></div></section></main>
+<footer>© 2026 LOFI CAFÉ · Slow down, sip coffee, enjoy life.</footer>
+<div class="modal-backdrop" id="authBackdrop" onclick="if(event.target===this)closeAuth()"><div class="modal"><button class="close" onclick="closeAuth()">×</button><h2 id="modalTitle">Chào mừng đến LOFI</h2><p class="hint" id="modalHint">Đăng nhập để lưu thông tin và theo dõi đơn hàng.</p><div class="tabs"><button id="customerTab" class="active" onclick="setMode('customer')">Khách hàng</button><button id="staffTab" onclick="setMode('staff')">Nhân viên</button></div><form id="authForm" onsubmit="handleAuth(event)"><label class="field">Tên đăng nhập / Email<input id="username" autocomplete="username" required></label><label class="field">Mật khẩu<input id="password" type="password" autocomplete="current-password" required minlength="4"></label><div class="modal-actions"><button type="submit" id="submitAuth">Đăng nhập</button><button type="button" class="secondary" id="toggleSignupBtn" onclick="toggleSignupMode()">Tạo tài khoản khách hàng</button><button type="button" class="secondary" id="guestBtn" onclick="continueAsGuest()">Tiếp tục với tư cách khách</button></div><div class="notice" id="authNotice"></div></form></div></div>
+<button id="cartFab" onclick="openCart()">🛒 Giỏ món <b id="cartCount">0</b></button>
+<div class="modal-backdrop" id="cartBackdrop" onclick="if(event.target===this)closeCart()"><div class="modal"><button class="close" onclick="closeCart()">×</button><h2>Giỏ món của bạn</h2><div id="cartList"></div><label class="field">Bàn của bạn<select id="orderTable"></select></label><label class="field">Tên<input id="orderName" maxlength="60" placeholder="Nhập tên"></label><label class="field">Ghi chú<input id="orderNote" maxlength="200" placeholder="Ít đường, ít đá..."></label><div class="modal-actions"><button type="button" onclick="sendOrder()">GỬI ORDER</button></div><div class="notice" id="orderNotice"></div><div id="orderTrack" class="track"></div></div></div>
+<div class="modal-backdrop" id="profBackdrop" onclick="if(event.target===this)this.classList.remove('show')"><div class="modal"><button class="close" onclick="$('profBackdrop').classList.remove('show')">×</button><h2>Tài khoản của tôi</h2><div id="profBody"></div></div></div>
+<script src="js/data-service.js"></script>
+<script src="js/lofi-rules.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=LofiRules.esc, todayKey=()=>LofiRules.dateKey();
+const fmt=n=>Number(n).toLocaleString('vi-VN')+' đ';
+let mode='customer',signup=false;
+let cart=LofiData.getGuestCart().map(i=>({...i,qty:i.qty||1}));
+const CUSTOMER_DEMO_USER='khachhang', CUSTOMER_DEMO_PASS='lofi2026';
+(function seedDemoCustomer(){
+ const a=LofiData.getCustomers();
+ if(!LofiData.hasOwn(a,CUSTOMER_DEMO_USER)){a[CUSTOMER_DEMO_USER]=CUSTOMER_DEMO_PASS;LofiData.saveCustomers(a);}
+})();
+
+/* ================= ĐĂNG NHẬP / ĐĂNG KÝ ================= */
+function openAccount(){if(LofiData.getSession().role){$('accountMenu').classList.toggle('show');return}$('authBackdrop').classList.add('show');setMode('customer')}
+function closeAuth(){$('authBackdrop').classList.remove('show')}
+function setMode(next){
+ mode=next;signup=false;
+ $('customerTab').classList.toggle('active',mode==='customer');$('staffTab').classList.toggle('active',mode==='staff');
+ $('modalTitle').textContent=mode==='staff'?'Đăng nhập nhân viên':'Chào mừng đến LOFI';
+ $('modalHint').textContent=mode==='staff'?'Đăng nhập khu vực quản lý dành cho nhân viên.':'Đăng nhập để lưu thông tin và theo dõi đơn hàng.';
+ $('toggleSignupBtn').style.display=mode==='customer'?'block':'none';
+ $('guestBtn').style.display=mode==='customer'?'block':'none';
+ $('submitAuth').textContent='Đăng nhập';
+ $('authNotice').textContent=mode==='staff'?'Tài khoản demo: nhanvien · Mật khẩu: lofi2026':'Demo khách hàng: khachhang · Mật khẩu: lofi2026';
+}
+/* Đã đổi tên từ toggleSignup -> toggleSignupMode (và id nút -> toggleSignupBtn):
+   trước đây id của nút trùng tên hàm nên trình duyệt báo "toggleSignup is not a function". */
+function toggleSignupMode(){
+ signup=!signup;
+ $('modalTitle').textContent=signup?'Tạo tài khoản khách':'Chào mừng đến LOFI';
+ $('submitAuth').textContent=signup?'Đăng ký':'Đăng nhập';
+ $('toggleSignupBtn').textContent=signup?'Quay lại đăng nhập':'Tạo tài khoản khách hàng';
+ $('authNotice').textContent='Tài khoản demo chỉ lưu trên trình duyệt hiện tại.';
+}
+function handleAuth(e){
+ e.preventDefault();
+ const user=$('username').value.trim(),pass=$('password').value;
+ if(mode==='staff'){
+  if(user==='nhanvien'&&pass==='lofi2026'){LofiData.setSession('staff','Nhân viên');location.href='nhanvien.html'}
+  else{$('authNotice').textContent='Thông tin đăng nhập demo chưa đúng.'}
+  return;
+ }
+ const accounts=LofiData.getCustomers();
+ if(signup){
+  if(!/^[A-Za-z0-9._@+-]{3,40}$/.test(user)||/^(__proto__|constructor|prototype)$/.test(user)){$('authNotice').textContent='Tên đăng nhập gồm 3–40 ký tự: chữ không dấu, số và các ký tự . _ @ + -';return}
+  if(LofiData.hasOwn(accounts,user)){$('authNotice').textContent='Tài khoản này đã tồn tại.';return}
+  accounts[user]=pass;LofiData.saveCustomers(accounts);
+  toggleSignupMode();
+  $('authNotice').textContent='Tạo tài khoản thành công. Bạn có thể đăng nhập!';
+  return;
+ }
+ if(LofiData.hasOwn(accounts,user)&&accounts[user]===pass){LofiData.setSession('customer',user);closeAuth();updateAccountButton()}
+ else{$('authNotice').textContent='Chưa tìm thấy tài khoản. Hãy đăng ký hoặc tiếp tục với tư cách khách.'}
+}
+function continueAsGuest(){LofiData.setSession('guest','Khách');closeAuth();updateAccountButton()}
+function logout(){LofiData.clearSession();$('accountMenu').classList.remove('show');updateAccountButton()}
+function updateAccountButton(){const s=LofiData.getSession();$('accountBtn').textContent=s.role?(s.name||'Tài khoản')+' ▾':'ĐĂNG NHẬP'}
+
+/* ================= ĐẶT BÀN ================= */
+const LOFI_TABLES=[{id:'1',name:'Trong nhà 01',seats:2},{id:'5',name:'Trong nhà 02',seats:4},{id:'6',name:'Trong nhà 03',seats:2},{id:'2',name:'Ban công 01',seats:4},{id:'7',name:'Ban công 02',seats:2},{id:'3',name:'Sân vườn 01',seats:2},{id:'8',name:'Sân vườn 02',seats:4},{id:'9',name:'Sân vườn 03',seats:6},{id:'4',name:'VIP 01',seats:4},{id:'10',name:'VIP 02',seats:6}];
+let selectedBookingTable=null;
+function currentSlot(){
+ const t=$('bookingTime').value;
+ return {date:$('bookingDate').value||todayKey(),time:LofiRules.validTime(t)?t:'18:00'};
+}
+/* Bàn có bận trong KHUNG GIỜ khách đang chọn không? (không còn khóa cả ngày) */
+function tableBusy(t,bookings,state,slot,staffSelectingId){
+ const gap=LofiRules.BOOKING_GAP_MIN, id=String(t.id);
+ const conflict=LofiRules.findConflict(bookings,t.id,slot.date,slot.time);
+ const nearNow=slot.date===todayKey()&&(LofiRules.mins(slot.time)-LofiRules.nowMins())<gap;
+ const carts=state.carts||{}, paid=state.paidTables||{};
+ const inUse=nearNow&&((Array.isArray(carts[id])&&carts[id].length>0)||!!paid[id]||bookings.some(b=>String(b.tableId)===id&&b.status==='serving'));
+ const staffSelecting=nearNow&&staffSelectingId===id;
+ const times=bookings.filter(b=>String(b.tableId)===id&&b.date===slot.date&&LofiRules.ACTIVE.includes(b.status)&&LofiRules.validTime(b.time)).map(b=>b.time).sort();
+ return {conflict,inUse,staffSelecting,times};
+}
+const isBusy=b=>!!(b.conflict||b.inUse||b.staffSelecting);
+function renderGuestTables(){
+ const grid=$('guestTableGrid');if(!grid)return;
+ const bookings=LofiData.getBookings(),state=LofiData.getState(),slot=currentSlot();
+ const selId=state.selectedTableId==null?null:String(state.selectedTableId);
+ const selAt=state.selectedAt?Date.parse(state.selectedAt):0;
+ const staffSel=selId&&selAt&&(Date.now()-selAt<10*60*1000)?selId:null;
+ const info=LOFI_TABLES.map(t=>({t,b:tableBusy(t,bookings,state,slot,staffSel)}));
+ if(selectedBookingTable){
+  const cur=info.find(x=>x.t.id===selectedBookingTable);
+  if(cur&&isBusy(cur.b)){selectedBookingTable=null;$('selectedTableLabel').textContent='Bạn chưa chọn bàn';$('bookingNotice').textContent='Bàn bạn chọn không còn trống trong khung giờ này, vui lòng chọn bàn khác.'}
+ }
+ grid.innerHTML=info.map(({t,b})=>{
+  const busy=isBusy(b);
+  const status=b.conflict?'🔴 Đã đặt quanh giờ này':b.inUse?'🟠 Đang phục vụ':b.staffSelecting?'🟡 Nhân viên đang chọn':`🟢 Còn trống · ${t.seats} chỗ`;
+  const note=b.times.length?`<small>Đã có lịch: ${b.times.map(esc).join(', ')}</small>`:'';
+  return `<button type="button" class="table-choice ${selectedBookingTable===t.id?'selected':''}" ${busy?'disabled':''} onclick="chooseBookingTable('${esc(t.id)}')"><b>${esc(t.name)}</b><p>${status}</p>${note}</button>`;
+ }).join('');
+}
+function chooseBookingTable(id){
+ const t=LOFI_TABLES.find(x=>x.id===id);if(!t)return;
+ selectedBookingTable=id;$('bookingNotice').textContent='';
+ $('selectedTableLabel').textContent='Bạn đã chọn: '+t.name+' ('+t.seats+' chỗ)';renderGuestTables();
+}
+function submitBooking(e){
+ e.preventDefault();const notice=$('bookingNotice');
+ if(!selectedBookingTable){notice.textContent='Bạn hãy chọn một bàn trước nhé.';return}
+ const t=LOFI_TABLES.find(x=>x.id===selectedBookingTable);
+ const date=$('bookingDate').value,time=$('bookingTime').value,guests=Number($('bookingGuests').value);
+ if(!date||!LofiRules.validTime(time)){notice.textContent='Hãy chọn ngày và giờ hợp lệ.';return}
+ if(new Date(date+'T'+time)<new Date()){notice.textContent='Thời gian đã qua, hãy chọn lại.';return}
+ if(guests>t.seats){notice.textContent=t.name+' chỉ có '+t.seats+' chỗ. Hãy chọn bàn lớn hơn hoặc giảm số người.';return}
+ const bookings=LofiData.getBookings(),b=tableBusy(t,bookings,LofiData.getState(),{date,time},null);
+ if(b.conflict){notice.textContent='Bàn đã có người đặt lúc '+b.conflict.time+' (hai lượt đặt cùng bàn cách nhau tối thiểu 2 giờ). Hãy chọn giờ hoặc bàn khác.';renderGuestTables();return}
+ if(b.inUse){notice.textContent='Bàn đang có khách và chưa trống trong khung giờ này. Hãy chọn giờ muộn hơn hoặc bàn khác.';renderGuestTables();return}
+ const booking={id:'LF'+Date.now(),tableId:t.id,tableName:t.name,name:$('bookingName').value.trim(),phone:$('bookingPhone').value.trim(),guests,note:$('bookingNote').value.trim(),status:date===todayKey()?'booked':'upcoming',date,time,createdAt:new Date().toISOString()};
+ bookings.push(booking);LofiData.saveBookings(bookings);
+ const msg='Đặt bàn thành công! Nhân viên sẽ thấy thông tin khi mở trang quản lý trên cùng trình duyệt. Mã đặt bàn: '+booking.id;
+ e.target.reset();setBookingDefaults();selectedBookingTable=null;$('selectedTableLabel').textContent='Bạn chưa chọn bàn';renderGuestTables();
+ notice.textContent=msg;
+}
+
+/* ================= GIỎ MÓN & ORDER ================= */
+const DEFAULT_MENU_FALLBACK=[{"id": 1, "name": "Espresso Phin Đậm Đà", "category": "caphe-truyenthong", "categoryName": "Cà phê truyền thống", "price": 29000, "rating": 4.8, "desc": "Cà phê pha phin chuẩn gu Việt, hậu vị đắng ngọt.", "img": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=600&auto=format&fit=crop"}, {"id": 2, "name": "Bạc Xỉu Sài Gòn", "category": "caphe-truyenthong", "categoryName": "Cà phê truyền thống", "price": 35000, "rating": 4.8, "desc": "Sữa đặc béo ngậy hòa cùng cà phê nồng nàn.", "img": "https://images.unsplash.com/photo-1572442388796-11668a67e53d?q=80&w=600&auto=format&fit=crop"}, {"id": 3, "name": "Caramel Macchiato", "category": "caphe-may", "categoryName": "Cà phê pha máy", "price": 49000, "rating": 4.8, "desc": "Espresso, sữa tươi nóng và xốt caramel thơm ngọt.", "img": "https://images.unsplash.com/photo-1485808191679-5f86510681a2?q=80&w=600&auto=format&fit=crop"}, {"id": 4, "name": "Trà Đào Cam Sả Mật Ong", "category": "tra-macchiato", "categoryName": "Trà & Macchiato", "price": 42000, "rating": 4.8, "desc": "Thanh mát với sả tươi, cam vàng và đào giòn.", "img": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?q=80&w=600&auto=format&fit=crop"}, {"id": 5, "name": "Cà Phê Muối", "category": "caphe-truyenthong", "categoryName": "Cà phê truyền thống", "price": 39000, "rating": 4.8, "desc": "Cà phê sữa phủ kem muối mặn béo.", "img": "https://images.unsplash.com/photo-1572442388796-11668a67e53d?q=80&w=600&auto=format&fit=crop"}, {"id": 6, "name": "Cold Brew Cam Vàng", "category": "caphe-may", "categoryName": "Cà phê pha máy", "price": 45000, "rating": 4.8, "desc": "Cà phê ủ lạnh 18 giờ, thêm lát cam tươi.", "img": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=600&auto=format&fit=crop"}, {"id": 7, "name": "Trà Vải Hoa Hồng", "category": "tra-macchiato", "categoryName": "Trà & Macchiato", "price": 42000, "rating": 4.8, "desc": "Trà thơm hương hoa hồng cùng vải ngọt.", "img": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?q=80&w=600&auto=format&fit=crop"}, {"id": 8, "name": "Bánh Tiramisu", "category": "banh", "categoryName": "Bánh ngọt", "price": 45000, "rating": 4.8, "desc": "Bánh tiramisu mềm mịn, vị cacao nhẹ.", "img": "https://images.unsplash.com/photo-1485808191679-5f86510681a2?q=80&w=600&auto=format&fit=crop"}];
+let MENU=DEFAULT_MENU_FALLBACK;
+const STL={new:'Chưa gửi',queue:'Chờ pha chế',making:'Đang pha chế',ready:'Sẵn sàng, sắp mang ra',served:'Đã phục vụ'};
+function saveCart(){LofiData.saveGuestCart(cart);$('cartCount').textContent=cart.reduce((s,i)=>s+i.qty,0)}
+function addGuestCart(id){
+ const m=MENU.find(x=>Number(x.id)===Number(id));if(!m){alert('Không tìm thấy món này. Vui lòng tải lại trang.');return}
+ if(m.soldOut){alert('Món này đã hết.');return}
+ const c=cart.find(x=>x.id===m.id);if(c)c.qty++;else cart.push({id:m.id,name:m.name,price:Number(m.price),qty:1});
+ saveCart();const f=$('cartFab');f.classList.add('pop');setTimeout(()=>f.classList.remove('pop'),300);
+}
+function chgQty(id,d){const c=cart.find(x=>x.id===id);if(!c)return;c.qty+=d;if(c.qty<=0)cart=cart.filter(x=>x!==c);saveCart();renderCart()}
+function openCart(){renderCart();$('cartBackdrop').classList.add('show')}
+function closeCart(){$('cartBackdrop').classList.remove('show')}
+function renderCart(){
+ const total=cart.reduce((s,i)=>s+i.price*i.qty,0),cur=$('orderTable').value||selectedBookingTable||'';
+ $('cartList').innerHTML=cart.length?cart.map(i=>`<div class="crow"><span>${esc(i.name)}<br><small>${fmt(i.price)}</small></span><span><button type="button" onclick="chgQty(${Number(i.id)},-1)">−</button> ${i.qty} <button type="button" onclick="chgQty(${Number(i.id)},1)">+</button></span></div>`).join('')+`<p><b>Tổng: ${fmt(total)}</b></p>`:'<p class="hint">Giỏ đang trống. Hãy chọn món ở thực đơn.</p>';
+ $('orderTable').innerHTML='<option value="">— Chọn bàn —</option>'+LOFI_TABLES.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('');
+ $('orderTable').value=cur;
+ const nm=LofiData.getSession().name;if(!$('orderName').value&&nm&&nm!=='Khách'&&nm!=='Nhân viên')$('orderName').value=nm;
+ renderTrack();
+}
+function sendOrder(){
+ const n=$('orderNotice');if(!cart.length){n.textContent='Giỏ đang trống.';return}
+ const tid=$('orderTable').value;if(!tid){n.textContent='Hãy chọn bàn của bạn.';return}
+ const name=$('orderName').value.trim();if(!name){n.textContent='Hãy nhập tên.';return}
+ const t=LOFI_TABLES.find(x=>x.id===tid);if(!t){n.textContent='Bàn không hợp lệ.';return}
+ const s=LofiData.getSession();
+ const o={id:'OD'+Date.now(),tableId:tid,tableName:t.name,name,note:$('orderNote').value.trim(),user:s.role==='customer'?s.name:'',items:cart.map(i=>({...i})),status:'pending',createdAt:new Date().toISOString()};
+ const l=LofiData.getOrders();l.push(o);LofiData.saveOrders(l);
+ LofiData.setLastOrderId(o.id);cart=[];saveCart();$('orderNote').value='';renderCart();
+ n.textContent='Đã gửi order '+o.id+'. Vui lòng chờ nhân viên xác nhận.';
+}
+function renderTrack(){
+ const id=LofiData.getLastOrderId(),box=$('orderTrack'),o=id&&LofiData.getOrders().find(x=>x.id===id);
+ if(!o){box.innerHTML='';return}
+ let body;
+ if(o.status==='pending')body='⏳ Đang chờ nhân viên xác nhận';
+ else if(o.status==='rejected')body='❌ Quán chưa thể nhận order này. Vui lòng liên hệ quầy.';
+ else{const carts=LofiData.getState().carts||{};
+  const l=(carts[o.tableId]||[]).filter(i=>i.orderId===o.id);
+  body=l.length?l.map(i=>`${esc(i.name)} ×${Number(i.qty)}: <b>${esc(STL[i.st]||'Đã phục vụ')}</b>`).join('<br>'):'✅ Hoàn tất, cảm ơn bạn!'}
+ box.innerHTML=`<h4>Theo dõi order ${esc(o.id)}</h4><p style="margin:0">${body}</p>`;
+}
+function setBookingDefaults(){$('bookingDate').min=todayKey();$('bookingDate').value=todayKey();$('bookingTime').value='18:00'}
+LofiData.promoteBookings(todayKey());
+
+/* ================= THỰC ĐƠN ================= */
+let catF='';
+function setCat(c){catF=c;renderMenu()}
+function renderMenu(){
+ const q=($('menuSearch').value||'').toLowerCase(),cn=m=>m.categoryName||m.category||'Khác',cats=[...new Set(MENU.map(cn))];
+ $('menuChips').innerHTML=['',...cats].map(c=>`<button type="button" class="chip ${catF===c?'on':''}" data-c="${esc(c)}" onclick="setCat(this.dataset.c)">${esc(c)||'Tất cả'}</button>`).join('');
+ const l=MENU.filter(m=>(!catF||cn(m)===catF)&&String(m.name).toLowerCase().includes(q));
+ $('productGrid').innerHTML=l.map(m=>{
+  const url=LofiRules.safeUrl(m.img);
+  const img=url?`<img src="${esc(url)}" alt="${esc(m.name)}">`:'<div class="noimg">☕</div>';
+  return `<article class="product" style="${m.soldOut?'opacity:.55':''}">${img}<div class="product-info"><h3>${esc(m.name)}</h3><p>${esc(m.desc||cn(m))}</p><div class="price-row">${fmt(m.price)} ${m.soldOut?'<b>Hết món</b>':`<button class="add" onclick="addGuestCart(${Number(m.id)})">+ Thêm</button>`}</div></div></article>`;
+ }).join('')||'<p class="hint" style="text-align:center">Không tìm thấy món phù hợp.</p>';
+}
+function showProfile(){
+ const u=LofiData.getSession().name||'Khách',all=LofiData.getLoyalty();
+ const L=LofiData.hasOwn(all,u)?all[u]:{points:0,history:[]};
+ $('profBody').innerHTML=`<p>Xin chào, <b>${esc(u)}</b></p><p>⭐ Điểm tích lũy: <b>${Number(L.points)||0}</b> <small>(10.000 đ = 1 điểm)</small></p><h4>Lịch sử đơn</h4>`+((L.history||[]).length?L.history.slice(0,8).map(h=>`<div class="crow"><span>${esc(h.date)}<br><small>${esc(h.items)}</small></span><span>${fmt(h.total)}</span></div>`).join(''):'<p class="hint">Chưa có đơn nào. Hãy đăng nhập khi gọi món để tích điểm.</p>');
+ $('profBackdrop').classList.add('show');$('accountMenu').classList.remove('show');
+}
+function stateMenu(){const s=LofiData.getState();return Array.isArray(s.menu)&&s.menu.length&&s.menuVer===2?s.menu:null}
+async function loadMenu(){
+ let items=stateMenu();
+ if(!items){
+  try{const res=await fetch('menu.json');if(!res.ok)throw Error('menu');items=await res.json()}
+  catch(e){console.info('Không đọc được menu.json, dùng thực đơn mẫu có sẵn.');items=DEFAULT_MENU_FALLBACK}
+ }
+ MENU=items;renderMenu();
+}
+if(new URLSearchParams(location.search).has('staff')){openAccount();setMode('staff');$('authNotice').textContent='Vui lòng đăng nhập để vào khu vực nhân viên.'}
+
+/* Cập nhật tức thì khi nhân viên thay đổi dữ liệu (cùng trình duyệt) */
+LofiData.onChange(key=>{
+ const K=LofiData.KEYS;
+ if(key===null||key===K.bookings||key===K.state)renderGuestTables();
+ if(key===null||key===K.orders||key===K.state)renderTrack();
+ if(key===K.state){const m=stateMenu();if(m){MENU=m;renderMenu()}}
+});
+document.addEventListener('click',e=>{
+ const menu=$('accountMenu'),btn=$('accountBtn');
+ if(menu.classList.contains('show')&&!menu.contains(e.target)&&!btn.contains(e.target))menu.classList.remove('show');
+});
+updateAccountButton();loadMenu();setBookingDefaults();renderGuestTables();saveCart();
+setInterval(renderGuestTables,60000); /* giờ trôi qua thì trạng thái bàn tự cập nhật */
+</script></body></html>

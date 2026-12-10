@@ -1,0 +1,104 @@
+{
+  "tables": [
+    {
+      "id": "1",
+      "zone": "indoor",
+      "name": "Trong nhà 01",
+      "seats": 2,
+      "status": "empty"
+    },
+    {
+      "id": "5",
+      "zone": "indoor",
+      "name": "Trong nhà 02",
+      "seats": 4,
+      "status": "empty"
+    },
+    {
+      "id": "6",
+      "zone": "indoor",
+      "name": "Trong nhà 03",
+      "seats": 2,
+      "status": "empty"
+    },
+    {
+      "id": "2",
+      "zone": "balcony",
+      "name": "Ban công 01",
+      "seats": 4,
+      "status": "empty"
+    },
+    {
+      "id": "7",
+      "zone": "balcony",
+      "name": "Ban công 02",
+      "seats": 2,
+      "status": "empty"
+    },
+    {
+      "id": "3",
+      "zone": "garden",
+      "name": "Sân vườn 01",
+      "seats": 2,
+      "status": "empty"
+    },
+    {
+      "id": "8",
+      "zone": "garden",
+      "name": "Sân vườn 02",
+      "seats": 4,
+      "status": "empty"
+    },
+    {
+      "id": "9",
+      "zone": "garden",
+      "name": "Sân vườn 03",
+      "seats": 6,
+      "status": "empty"
+    },
+    {
+      "id": "4",
+      "zone": "vip",
+      "name": "VIP 01",
+      "seats": 4,
+      "status": "empty"
+    },
+    {
+      "id": "10",
+      "zone": "vip",
+      "name": "VIP 02",
+      "seats": 6,
+      "status": "empty"
+    }
+  ],
+  "inventory": [
+    {
+      "code": "NL01",
+      "name": "Hạt cà phê Arabica",
+      "qty": 15,
+      "unit": "kg",
+      "min": 5
+    },
+    {
+      "code": "NL02",
+      "name": "Sữa đặc ông thọ",
+      "qty": 4,
+      "unit": "thùng",
+      "min": 3
+    },
+    {
+      "code": "NL03",
+      "name": "Sữa tươi không đường",
+      "qty": 12,
+      "unit": "lít",
+      "min": 10
+    },
+    {
+      "code": "NL04",
+      "name": "Trà đào hộp",
+      "qty": 2,
+      "unit": "thùng",
+      "min": 4
+    }
+  ]
+}

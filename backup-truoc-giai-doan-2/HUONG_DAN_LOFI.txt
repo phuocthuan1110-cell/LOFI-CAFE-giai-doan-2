@@ -1,0 +1,46 @@
+LOFI CAFÉ - HƯỚNG DẪN BẢN HOÀN THIỆN DEMO
+
+1. MỞ WEBSITE
+- Giải nén toàn bộ thư mục, mở thư mục "Du an cafe" bằng VS Code.
+- Chạy Live Server tại index.html. Không mở trực tiếp bằng đường dẫn file://.
+- Trang khách: index.html. Trang nhân viên: nhanvien.html. pos.html chuyển tiếp sang trang nhân viên.
+
+2. TÀI KHOẢN DEMO
+- Khách hàng: khachhang / lofi2026
+- Nhân viên: nhanvien / lofi2026
+- Có thể đăng ký tài khoản khách mới ngay tại cửa sổ đăng nhập.
+
+3. CHỨC NĂNG
+- Khách hàng xem thực đơn, đăng ký/đăng nhập, chọn bàn và gửi yêu cầu đặt bàn.
+- Nhân viên xem yêu cầu đặt bàn, nhận khách, chọn bàn, gọi món, sửa/xóa món trong giỏ và thanh toán.
+- Thanh toán tạo hóa đơn có mã duy nhất, danh sách món, ngày giờ và tổng tiền.
+- Doanh thu hôm nay tự tính theo ngày hiện tại; doanh thu các ngày trước nằm trong thanh thu gọn.
+- Có thể xuất toàn bộ lịch sử hóa đơn thành CSV (mở được bằng Excel).
+- Quản lý kho hỗ trợ nhập/xuất điều chỉnh số lượng; cảnh báo khi tồn kho thấp.
+- Quản lý thực đơn hỗ trợ thêm, sửa, xóa món; thay đổi được lưu và hiển thị lại ở trang khách cùng trình duyệt.
+
+4. DỮ LIỆU VÀ GIỚI HẠN
+- Bản này là mô hình demo dùng localStorage/sessionStorage của trình duyệt.
+- Dữ liệu đồng bộ giữa các tab/trang cùng trình duyệt, cùng máy và cùng địa chỉ (origin) khi dùng Live Server ổn định.
+- Dữ liệu không tự đồng bộ sang điện thoại/máy tính khác. Muốn vận hành thật cần backend + cơ sở dữ liệu + đăng nhập bảo mật.
+- Tài khoản demo và mật khẩu mẫu nằm ở mã frontend, không dùng cho quán thật.
+- Số lượng kho hiện được điều chỉnh thủ công; chưa tự trừ nguyên liệu theo công thức pha chế vì dự án chưa có định mức nguyên liệu cho từng món.
+- Đơn khách thêm từ nút trên menu hiện là giỏ tạm để minh họa; luồng đặt món chính thức tại quầy được nhân viên xử lý trong POS.
+
+5. LƯU Ý KIỂM THỬ
+- Dùng cùng một trình duyệt và cùng URL Live Server cho index.html và nhanvien.html.
+- Không xóa dữ liệu trang web/cache nếu muốn giữ hóa đơn, đặt bàn và cấu hình đã lưu.
+- Sao lưu dữ liệu trình duyệt trước khi xóa dữ liệu website.
+
+6. PHỤC VỤ MÓN (MỚI)
+- Khách: bấm "+ Thêm" trên thực đơn -> nút "Giỏ món" góc phải -> chọn bàn, nhập tên, ghi chú -> "Gửi order". Khách theo dõi trạng thái từng món ngay trong giỏ.
+- Nhân viên, tab "Phục Vụ Món": xác nhận/từ chối order khách gửi; bảng 3 cột Chờ pha chế -> Đang pha -> Sẵn sàng phục vụ -> Đã phục vụ.
+- Trong POS: gọi món xong bấm "Gửi pha chế". Thanh toán sẽ cảnh báo nếu còn món chưa phục vụ xong.
+
+7. BẢN NÂNG CẤP (MỚI)
+- Tài khoản khách: đăng nhập khi gửi order để tích điểm (10.000đ = 1 điểm) và xem lịch sử tại "Tài khoản của tôi".
+- Thực đơn: 8 món, lọc theo danh mục, tìm kiếm; nhân viên bấm "Báo hết/Báo còn". Trình duyệt đã từng chạy bản cũ vẫn giữ menu cũ: vào Quản Lý Thực Đơn để thêm món hoặc xóa dữ liệu website để nạp lại.
+- Thanh toán: chọn phương thức; mã giảm giá LOFI10, LOFI20 (đơn từ 100.000đ), WELCOME (-15.000đ). Hóa đơn và CSV có cột giảm giá, phương thức.
+- Đặt bàn có ngày giờ; đặt ngày sau sẽ ở trạng thái "Sắp tới" và tự chuyển "Đã đặt" đúng ngày; chặn trùng giờ cùng bàn (cách nhau 2 giờ).
+- Kho tự trừ khi bắt đầu pha món theo định mức RECIPES (đầu khối script trong nhanvien.html).
+- Mục Liên hệ: sửa địa chỉ, giờ mở cửa, hotline trong index.html (id="info").

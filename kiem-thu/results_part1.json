@@ -1,0 +1,350 @@
+[
+ [
+  "A1",
+  "Nút \"Tạo tài khoản khách hàng\" chuyển sang chế độ đăng ký (lỗi #1 đã sửa)",
+  "PASS",
+  "Tạo tài khoản khách"
+ ],
+ [
+  "A2",
+  "Đăng ký tài khoản mới thành công",
+  "PASS",
+  "Tạo tài khoản thành công. Bạn có thể đăng nhập!"
+ ],
+ [
+  "A2b",
+  "Tài khoản được lưu",
+  "PASS",
+  "['khachhang', 'testkhach']"
+ ],
+ [
+  "A3",
+  "Đăng ký trùng tên bị từ chối",
+  "PASS",
+  "Tài khoản này đã tồn tại."
+ ],
+ [
+  "A4",
+  "Tên đăng nhập quá ngắn bị từ chối",
+  "PASS",
+  "Tên đăng nhập gồm 3–40 ký tự: chữ không dấu, số và các ký tự . _ @ + -"
+ ],
+ [
+  "A5",
+  "Tên đăng nhập nguy hiểm (__proto__) bị từ chối",
+  "PASS",
+  "Tên đăng nhập gồm 3–40 ký tự: chữ không dấu, số và các ký tự . _ @ + -"
+ ],
+ [
+  "A6",
+  "Đăng nhập sai mật khẩu bị từ chối",
+  "PASS",
+  "Chưa tìm thấy tài khoản. Hãy đăng ký hoặc tiếp tục với tư cách khách."
+ ],
+ [
+  "A7",
+  "Đăng nhập khách đúng mật khẩu",
+  "PASS",
+  "testkhach ▾"
+ ],
+ [
+  "A8",
+  "Đăng xuất khách",
+  "PASS",
+  "ĐĂNG NHẬP"
+ ],
+ [
+  "A9",
+  "Tài khoản demo khachhang đăng nhập được",
+  "PASS",
+  "khachhang ▾"
+ ],
+ [
+  "B1",
+  "Đặt bàn 1 lúc 23:30 hôm nay",
+  "PASS",
+  "Đặt bàn thành công! Nhân viên sẽ thấy thông tin khi mở trang quản lý t"
+ ],
+ [
+  "B2",
+  "Lỗi #6 đã sửa: sau khi đặt 23:30, bàn 1 vẫn chọn được cho khung 18:00",
+  "PASS",
+  "disabled=False; Trong nhà 01  🟢 Còn trống · 2 chỗ  Đã có lịch: 23:30"
+ ],
+ [
+  "B3",
+  "Đặt thêm bàn 1 lúc 18:00 cùng ngày (cách 23:30 hơn 2 giờ)",
+  "PASS",
+  "Đặt bàn thành công! Nhân viên sẽ thấy thông tin khi mở trang quản lý t"
+ ],
+ [
+  "B4",
+  "Quy tắc 2 giờ: 19:00 (cách 18:00 chỉ 60 phút) -> bàn 1 bị khóa",
+  "PASS",
+  "Trong nhà 01  🔴 Đã đặt quanh giờ này  Đã có lịch: 18:00, 23:30"
+ ],
+ [
+  "B5",
+  "Đúng 2 giờ sau (20:00) -> bàn 1 mở lại",
+  "PASS",
+  ""
+ ],
+ [
+  "B6",
+  "Số người vượt số chỗ (3 > 2) bị từ chối",
+  "PASS",
+  "Trong nhà 01 chỉ có 2 chỗ. Hãy chọn bàn lớn hơn hoặc giảm số người."
+ ],
+ [
+  "B7",
+  "Giờ đã qua (09:00 khi đang 10:00) bị từ chối",
+  "PASS",
+  "Thời gian đã qua, hãy chọn lại."
+ ],
+ [
+  "B8",
+  "Đặt bàn ngày mai -> trạng thái \"upcoming\"",
+  "PASS",
+  "upcoming"
+ ],
+ [
+  "C1",
+  "Nhân viên thấy 3 yêu cầu đặt bàn",
+  "PASS",
+  "3"
+ ],
+ [
+  "C2",
+  "XSS: tên khách chứa HTML KHÔNG chạy (lỗi #2 đã sửa)",
+  "PASS",
+  "hiển thị nguyên văn: True"
+ ],
+ [
+  "C3",
+  "Bàn 1 lúc 10:00 vẫn \"Trống\" dù có lịch 18:00/23:30; hiện ghi chú giờ đặt",
+  "PASS",
+  "Trong nhà 01  🟢 Trống   Có đặt lúc 18:00"
+ ],
+ [
+  "C0",
+  "Các phương thức thanh toán",
+  "INFO",
+  "['Tiền mặt', 'Chuyển khoản/QR', 'Thẻ', 'Ví điện tử']"
+ ],
+ [
+  "C4",
+  "Bàn có lịch 18:00 vẫn gọi món được lúc 10:00",
+  "PASS",
+  "70.000 đ"
+ ],
+ [
+  "C5",
+  "Kho tự trừ khi pha (2 Bạc Xỉu) và có ghi lịch sử",
+  "PASS",
+  "{'t': '2026-12-09T10:00:15.088Z', 'code': 'NL02', 'name': 'Sữa đặc ông thọ', 'unit': 'thùng', 'delta': -0.02, 'after': 3"
+ ],
+ [
+  "C6",
+  "Thanh toán TÁCH RIÊNG: có hóa đơn nhưng bàn CHƯA trả",
+  "PASS",
+  "hóa đơn=1, paidTables=['1']"
+ ],
+ [
+  "C7",
+  "Sau thanh toán bàn hiện \"Đã thanh toán · chờ trả bàn\"",
+  "PASS",
+  "Trong nhà 01  🟡 Đang chọn   💳 Đã thanh toán · chờ trả bàn Có đặt lúc 18:00"
+ ],
+ [
+  "C8",
+  "Lỗi #5 đã sửa: dòng giảm giá được xóa sau thanh toán",
+  "PASS",
+  "''"
+ ],
+ [
+  "C9",
+  "Hóa đơn 70.000 - 10% = 63.000đ, đúng phương thức",
+  "PASS",
+  "63000"
+ ],
+ [
+  "C10",
+  "Lịch đặt 18:00/23:30 của khách KHÁC không bị đóng nhầm khi thanh toán khách vãng lai",
+  "PASS",
+  "[('23:30', 'booked'), ('18:00', 'booked')]"
+ ],
+ [
+  "C11",
+  "Trang khách thấy bàn 1 đang bận (đã thanh toán, chưa trả) trong khung giờ gần",
+  "PASS",
+  "Trong nhà 01  🟠 Đang phục vụ  Đã có lịch: 18:00, 23:30"
+ ],
+ [
+  "C12",
+  "Trả bàn: bàn về trống, hóa đơn giữ nguyên",
+  "PASS",
+  "Trong nhà 01  🟢 Trống   Có đặt lúc 18:00"
+ ],
+ [
+  "C13",
+  "Trang khách thấy bàn 1 mở lại sau khi trả bàn",
+  "PASS",
+  ""
+ ],
+ [
+  "C14",
+  "Trả bàn đang trống -> báo \"đang trống\"",
+  "PASS",
+  "('alert', 'Trong nhà 01 đang trống, không cần trả bàn.')"
+ ],
+ [
+  "C15",
+  "Trả bàn khi còn món chưa thanh toán bị chặn",
+  "PASS",
+  "('alert', 'Trong nhà 01 còn món chưa thanh toán. Hãy thanh toán trước khi trả bàn.')"
+ ],
+ [
+  "Q1",
+  "Chọn QR -> hiện khung QR, CHƯA tạo hóa đơn",
+  "PASS",
+  "Chưa cấu hình tài khoản ngân hàng (file js/config.js). Hãy đọc số tiền và nội dung bên dưới cho khách.  Số tiền: 49.000 đ  Nội dung: LOFI Tr"
+ ],
+ [
+  "Q2",
+  "Hủy khung QR -> không có hóa đơn mới",
+  "PASS",
+  ""
+ ],
+ [
+  "Q2b",
+  "Chưa cấu hình ngân hàng -> hiện hướng dẫn cấu hình, vẫn xác nhận được",
+  "PASS",
+  ""
+ ],
+ [
+  "Q3",
+  "Địa chỉ yêu cầu ảnh QR (máy chủ VietQR được giả lập trong test vì môi trường không có mạng)",
+  "INFO",
+  "https://img.vietqr.io/image/VCB-0123456789-compact2.png?amount=49000&addInfo=LOFI%20Trong%20nha%2002&accountName=LOFI%20CAFE"
+ ],
+ [
+  "Q3b",
+  "URL VietQR đúng định dạng và có số tiền",
+  "PASS",
+  "https://img.vietqr.io/image/VCB-0123456789-compact2.png?amount=49000&addInfo=LOFI%20Trong%20nha%2002&accountName=LOFI%20CAFE"
+ ],
+ [
+  "Q4",
+  "Xác nhận đã nhận tiền -> tạo hóa đơn QR",
+  "PASS",
+  "Chuyển khoản/QR"
+ ],
+ [
+  "D1",
+  "17:30 (trước giờ hẹn 18:00 trong 60 phút): bàn 1 hiện \"Đã đặt\"",
+  "PASS",
+  "Trong nhà 01  🔴 Đã đặt   Có đặt lúc 23:30"
+ ],
+ [
+  "D2",
+  "Gọi món bị chặn, yêu cầu \"Nhận khách\" trước",
+  "PASS",
+  "('alert', 'Bàn này có lịch đặt lúc 18:00. Hãy bấm “Nhận khách” trong danh sách đặt bàn trước khi gọi món.')"
+ ],
+ [
+  "D3",
+  "Nhận khách -> lượt 18:00 thành serving, lượt 23:30 vẫn booked",
+  "PASS",
+  "[('23:30', 'booked'), ('18:00', 'serving'), ('18:00', 'upcoming')]"
+ ],
+ [
+  "D4",
+  "Thanh toán khi món chưa phục vụ -> có hộp xác nhận",
+  "PASS",
+  "('confirm', 'Còn 1 món chưa phục vụ xong. Vẫn thanh toán?')"
+ ],
+ [
+  "D5",
+  "Trả bàn: lượt 18:00 -> completed; lượt 23:30 vẫn booked",
+  "PASS",
+  "[('23:30', 'booked'), ('18:00', 'completed'), ('18:00', 'upcoming')]"
+ ],
+ [
+  "E1",
+  "Khách gửi order -> nhân viên thấy trong \"Phục Vụ Món\"",
+  "PASS",
+  ""
+ ],
+ [
+  "E2",
+  "XSS qua tên/ghi chú order không chạy",
+  "PASS",
+  ""
+ ],
+ [
+  "E3",
+  "Khách thấy trạng thái \"Chờ pha chế\"",
+  "PASS",
+  "Theo dõi order OD1796810401919  Bạc Xỉu Sài Gòn ×4: Chờ pha chế"
+ ],
+ [
+  "E4",
+  "Khách thấy trạng thái mới nhất",
+  "PASS",
+  "Theo dõi order OD1796810401919  Bạc Xỉu Sài Gòn ×4: Đã phục vụ"
+ ],
+ [
+  "E5",
+  "Mã giảm giá: LOFI20 (140.000 -> 112.000), WELCOME (-15.000 = 125.000), LOFI10 (126.000)",
+  "PASS",
+  "('112.000 đ', '125.000 đ', '126.000 đ')"
+ ],
+ [
+  "E6",
+  "LOFI20 không áp dụng khi đơn dưới 100.000đ",
+  "PASS",
+  "35.000 đ"
+ ],
+ [
+  "E7",
+  "Thanh toán LOFI20: hóa đơn 112.000đ, khách được 14 điểm",
+  "PASS",
+  "(112000, 14)"
+ ],
+ [
+  "E8",
+  "Khách xem điểm và lịch sử trong tài khoản",
+  "PASS",
+  "Xin chào, testkhach  ⭐ Điểm tích lũy: 14 (10.000 đ = 1 điểm)  Lịch sử đơn 10:00:04 9/12/2026 Bạc Xỉu Sài Gòn ×4 140.000 "
+ ],
+ [
+  "E9",
+  "Từ chối order -> khách thấy thông báo",
+  "PASS",
+  "Theo dõi order OD1796810405437\n\n❌ Quán chưa thể nhận order này. Vui lòng liên hệ"
+ ],
+ [
+  "E10",
+  "Hủy đặt bàn ngày mai",
+  "PASS",
+  ""
+ ],
+ [
+  "E11",
+  "Xuất CSV có đủ cột và hóa đơn",
+  "PASS",
+  "\"Mã hóa đơn\",\"Tên bàn\",\"Ngày giờ\",\"Tổng tiền\",\"Trạng thái\",\"Giảm giá\",\"Thanh toán\",\"Mã giả"
+ ],
+ [
+  "E12",
+  "Tải lại trang: dữ liệu vẫn còn (4 hóa đơn)",
+  "PASS",
+  "4"
+ ],
+ [
+  "E13",
+  "Không có lỗi JavaScript trong toàn bộ phiên",
+  "PASS",
+  "[]"
+ ]
+]

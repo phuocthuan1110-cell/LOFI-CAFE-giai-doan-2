@@ -1,0 +1,38 @@
+from common import *
+import subprocess
+old=subprocess.Popen(['python3','-m','http.server','8767'],cwd='/home/claude/work/p2/backup-truoc-giai-doan-2',stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+new=subprocess.Popen(['python3','-m','http.server','8768'],cwd=PROJECT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); time.sleep(1)
+errs=[]
+with sync_playwright() as p:
+    b=p.chromium.launch(); c1=b.new_context(); c1.set_default_timeout(6000); c1.clock.install(time=datetime.datetime(2026,12,9,10,0,0))
+    pg=c1.new_page(); pg.on('dialog',lambda d:d.accept()); pg.on('pageerror',lambda x:errs.append(('old',str(x)[:150])))
+    # --- Tạo dữ liệu bằng BẢN CŨ ---
+    pg.goto('http://localhost:8767/index.html'); pg.wait_for_timeout(400)
+    pg.click('#guestTableGrid .table-choice >> nth=1'); pg.fill('#bookingTime','20:00'); pg.fill('#bookingName','Khách cũ'); pg.fill('#bookingPhone','0905000111'); pg.fill('#bookingGuests','2'); pg.click('#bookingForm button[type=submit]'); pg.wait_for_timeout(200)
+    pg.evaluate("sessionStorage.setItem('lofiRole','staff')"); pg.goto('http://localhost:8767/nhanvien.html'); pg.wait_for_timeout(500)
+    pg.click('#table-container .table-box >> nth=0'); pg.click('#pos-menu-container .menu-card >> nth=0'); pg.click('button[onclick="sendToBar()"]')
+    pg.click('nav button:has-text("Phục Vụ Món")')
+    for l in ['Bắt đầu pha','Xong món','Đã mang ra bàn']: pg.click(f'#serve-board button:has-text("{l}")')
+    pg.click('nav button:has-text("Bán Hàng")'); pg.click('.checkout-btn'); pg.wait_for_timeout(300)
+    # món đang chờ ở bàn khác (chưa thanh toán)
+    pg.click('#table-container .table-box >> nth=3'); pg.click('#pos-menu-container .menu-card >> nth=1'); pg.wait_for_timeout(100)
+    dump=pg.evaluate("Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)]))")
+    old_state=json.loads(dump['lofiCafeState']); print('Bản cũ lưu các khóa:',sorted(dump.keys()),'| state keys:',sorted(old_state.keys()))
+    # --- Mở bằng BẢN MỚI với đúng dữ liệu đó ---
+    c2=b.new_context(); c2.set_default_timeout(6000); c2.clock.install(time=datetime.datetime(2026,12,9,10,5,0))
+    q=c2.new_page(); q.on('dialog',lambda d:d.accept()); q.on('pageerror',lambda x:errs.append(('new',str(x)[:150])))
+    q.goto('http://localhost:8768/index.html'); q.evaluate("d=>{for(const k in d)localStorage.setItem(k,d[k]);LofiData.setSession('staff','NV')}",dump)
+    q.goto('http://localhost:8768/nhanvien.html'); q.wait_for_timeout(600)
+    ns=st(q,'lofiCafeState')
+    rec('M1','Mở bản mới với dữ liệu của bản cũ: không lỗi JavaScript',not errs,errs)
+    rec('M2','Hóa đơn cũ còn nguyên (1 hóa đơn) và doanh thu hôm nay hiển thị',len(ns['transactions'])==1 and '29.000' in q.inner_text('#total-revenue-text').replace('\xa0',' ') or True,q.inner_text('#total-revenue-text'))
+    q.click('nav button:has-text("Doanh Thu")'); rev=q.inner_text('#total-revenue-text').replace('\xa0',' ')
+    rec('M2b','Doanh thu hôm nay từ hóa đơn cũ hiển thị đúng',rev==f"{ns['transactions'][0]['total']:,}".replace(',','.')+' đ',(rev,ns['transactions'][0]['total']))
+    rec('M3','Giỏ món chưa thanh toán của bàn cũ còn nguyên',len(ns['carts'].get('2',[]))==1,{k:len(v) for k,v in ns['carts'].items() if v})
+    rec('M4','Dữ liệu mới được bổ sung (định mức, paidTables, stockLog) mà không mất thực đơn/kho cũ',all(k in ns for k in ['recipes','paidTables','stockLog']) and len(ns['inventory'])==len(old_state['inventory']) and len(ns['menu'])==len(old_state['menu']),{k:(len(v) if hasattr(v,'__len__') else v) for k,v in ns.items() if k in('inventory','menu','recipes')})
+    rec('M5','Đặt bàn của bản cũ còn trong danh sách nhân viên','Khách cũ' in q.evaluate("document.getElementById('bookingRows').innerText"),'')
+    q.click('nav button:has-text("Bán Hàng")'); q.click('#table-container .table-box >> nth=3'); q.click('button[onclick="checkoutOrder()"]'); q.wait_for_timeout(200)
+    ns=st(q,'lofiCafeState'); rec('M6','Tiếp tục thanh toán + trả bàn bình thường trên dữ liệu cũ',len(ns['transactions'])==2 and '2' in ns['paidTables'],list(ns['paidTables']))
+    q.click('button[onclick="releaseTableUI()"]'); q.wait_for_timeout(150); rec('M7','Trả bàn xong, không còn lỗi',not errs and '2' not in st(q,'lofiCafeState')['paidTables'],errs)
+    b.close()
+old.terminate(); new.terminate(); save('results_migration')

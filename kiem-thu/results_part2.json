@@ -1,0 +1,242 @@
+[
+ [
+  "F1",
+  "Doanh thu hôm nay = 80.000đ, 2 đơn",
+  "PASS",
+  "('80.000 đ', '2 đơn')"
+ ],
+ [
+  "F2",
+  "Doanh thu THÁNG này = 120.000đ (chức năng mới)",
+  "PASS",
+  "120.000 đ"
+ ],
+ [
+  "F3",
+  "Doanh thu NĂM nay = 220.000đ (chức năng mới)",
+  "PASS",
+  "220.000 đ"
+ ],
+ [
+  "F4",
+  "Báo cáo theo ngày: 4 ngày",
+  "PASS",
+  "4"
+ ],
+ [
+  "F5",
+  "Báo cáo theo tháng: 3 tháng, Tháng 12/2026 = 120.000đ (3 đơn)",
+  "PASS",
+  "['Tháng 12/2026\\t3\\t120.000 đ\\t5.000 đ', 'Tháng 11/2026\\t1\\t100.000 đ\\t0 đ', 'Tháng 06/2025\\t1\\t200.000 đ\\t0 đ']"
+ ],
+ [
+  "F6",
+  "Báo cáo theo năm: Năm 2026 = 220.000đ (4 đơn), Năm 2025 = 200.000đ",
+  "PASS",
+  "['Năm 2026\\t4\\t220.000 đ\\t5.000 đ', 'Năm 2025\\t1\\t200.000 đ\\t0 đ']"
+ ],
+ [
+  "F7",
+  "Lọc lịch sử hóa đơn: hôm nay 2 · 7 ngày 2 · tháng 3 · tất cả 5",
+  "PASS",
+  "{'today': 2, '7d': 2, 'month': 3, 'all': 5}"
+ ],
+ [
+  "F8",
+  "Lịch sử có cột phương thức thanh toán",
+  "PASS",
+  ""
+ ],
+ [
+  "G1",
+  "Thêm nguyên liệu: mã sai định dạng bị từ chối",
+  "PASS",
+  "('alert', 'Mã chỉ gồm chữ không dấu, số, - hoặc _ (2–20 ký tự).')"
+ ],
+ [
+  "G2",
+  "Thêm nguyên liệu mới NL06 (10 kg)",
+  "PASS",
+  "{'code': 'NL06', 'name': 'Đường cát', 'qty': 10, 'unit': 'kg', 'min': 2}"
+ ],
+ [
+  "G3",
+  "Thêm mã trùng bị từ chối",
+  "PASS",
+  "('alert', 'Mã này đã tồn tại.')"
+ ],
+ [
+  "G4",
+  "Sửa tên và mức cảnh báo",
+  "PASS",
+  "{'code': 'NL06', 'name': 'Đường cát trắng', 'qty': 10, 'unit': 'kg', 'min': 3}"
+ ],
+ [
+  "G5",
+  "Nhập thêm 5 -> tồn 15",
+  "PASS",
+  "15"
+ ],
+ [
+  "G6",
+  "Xuất vượt tồn kho bị từ chối",
+  "PASS",
+  "('alert', 'Số lượng xuất vượt quá tồn kho.')"
+ ],
+ [
+  "G7",
+  "Sửa định mức món Espresso (thêm NL06)",
+  "PASS",
+  "[['NL01', 0.02], ['NL06', 0.1]]"
+ ],
+ [
+  "G8",
+  "Định mức có mã không tồn tại bị từ chối",
+  "PASS",
+  "('alert', 'Không có mã nguyên liệu ZZ9 trong kho.')"
+ ],
+ [
+  "G9",
+  "Pha Espresso: trừ NL01 0.02 và NL06 0.1 theo định mức mới",
+  "PASS",
+  "(14.98, 14.9)"
+ ],
+ [
+  "G10",
+  "Xóa món đã pha -> HOÀN kho đúng số lượng (lỗi kho đã sửa)",
+  "PASS",
+  "(15, 15)"
+ ],
+ [
+  "G11",
+  "Thiếu nguyên liệu khi pha -> hỏi xác nhận; tồn kho không âm",
+  "PASS",
+  "([('confirm', 'Không đủ nguyên liệu: NL04. Vẫn pha món này?')], 0)"
+ ],
+ [
+  "G12",
+  "Món 8 (Bánh Tiramisu) giờ có định mức, trừ NL05 10 -> 9",
+  "PASS",
+  "9"
+ ],
+ [
+  "G13",
+  "Xóa nguyên liệu: cảnh báo món đang dùng; xóa khỏi kho và định mức",
+  "PASS",
+  "Xóa nguyên liệu “Đường cát trắng” khỏi kho?\nNguyên liệu này đang nằm trong định mức của: Espresso Ph"
+ ],
+ [
+  "G14",
+  "Lịch sử nhập/xuất kho có ghi chép",
+  "PASS",
+  "8"
+ ],
+ [
+  "H1",
+  "Thêm món mới: ảnh javascript: bị bỏ, món vẫn được tạo",
+  "PASS",
+  "[{'id': 9, 'name': 'Bánh <b>Flan</b>', 'category': 'Bánh', 'categoryName': 'Bánh', 'price': 25000, 'desc': 'Mềm mịn', 'img': ''}]"
+ ],
+ [
+  "H2",
+  "Tên món chứa HTML hiển thị nguyên văn trong bảng quản lý",
+  "PASS",
+  ""
+ ],
+ [
+  "H3",
+  "Trang khách thấy món mới NGAY (không cần tải lại), có khung ảnh thay thế",
+  "PASS",
+  "1"
+ ],
+ [
+  "H4",
+  "Sửa món (tên, giá, mô tả)",
+  "PASS",
+  "{'id': 9, 'name': 'Bánh Flan caramel', 'category': 'Bánh', 'categoryName': 'Bánh', 'price': 27000, 'desc': 'Mềm mịn thơm béo', 'img': ''}"
+ ],
+ [
+  "H5",
+  "Báo hết -> trang khách đang mở cập nhật ngay \"Hết món\"",
+  "PASS",
+  ""
+ ],
+ [
+  "H6",
+  "Khách không thêm được món đã hết",
+  "PASS",
+  "('alert', 'Món này đã hết.')"
+ ],
+ [
+  "H7",
+  "Xóa món khỏi thực đơn",
+  "PASS",
+  ""
+ ],
+ [
+  "I1",
+  "Hai tab nhân viên: thao tác của tab B không ghi đè dữ liệu tab A (lỗi ghi đè đã sửa)",
+  "PASS",
+  "{'1': 2, '3': 1, '4': 1}"
+ ],
+ [
+  "I2",
+  "Tab A tự cập nhật hiển thị bàn của tab B (đồng bộ)",
+  "PASS",
+  "VIP 01  🟠 Đang phục vụ"
+ ],
+ [
+  "J0",
+  "Số phần tử chữ được quét độ tương phản",
+  "INFO",
+  "index 3 trạng thái + nhân viên 6 trạng thái"
+ ],
+ [
+  "J1",
+  "Không còn chữ nào dưới chuẩn tương phản WCAG AA (4,5 cho chữ thường, 3 cho chữ lớn)",
+  "PASS",
+  "[]"
+ ],
+ [
+  "K1",
+  "Điện thoại 390px: trang khách không bị tràn ngang",
+  "PASS",
+  "[390, 390]"
+ ],
+ [
+  "K2",
+  "Điện thoại 390px: trang nhân viên (scrollWidth, innerWidth)",
+  "INFO",
+  "[390, 390]"
+ ],
+ [
+  "K3",
+  "Mở bằng file:// vẫn hiện đủ 8 món (lỗi #8 đã sửa)",
+  "PASS",
+  "8"
+ ],
+ [
+  "K4",
+  "Chưa đăng nhập vào nhanvien.html -> bị chuyển về trang chủ",
+  "PASS",
+  "http://localhost:8766/index.html?staff=required"
+ ],
+ [
+  "K5",
+  "CÒN TỒN TẠI (cố ý để Giai đoạn 3-4): giả vai trò bằng console vẫn vào được trang nhân viên",
+  "INFO",
+  "True"
+ ],
+ [
+  "K6",
+  "pos.html (đã đăng nhập giả) chuyển hướng tới",
+  "INFO",
+  "http://localhost:8766/nhanvien.html"
+ ],
+ [
+  "K7",
+  "Không có lỗi JavaScript trong phần 2",
+  "PASS",
+  "[]"
+ ]
+]
